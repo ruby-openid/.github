@@ -1,82 +1,61 @@
+# Ruby OpenID
 
-[![Liberapay Goal Progress][⛳liberapay-img]][⛳liberapay] [![Sponsor Me on Github][🖇sponsor-img]][🖇sponsor] [![Buy me a coffee][🖇buyme-small-img]][🖇buyme] [![Donate on Polar][🖇polar-img]][🖇polar] [![Donate to my FLOSS or refugee efforts at ko-fi.com][🖇kofi-img]][🖇kofi] [![Donate to my FLOSS or refugee efforts using Patreon][🖇patreon-img]][🖇patreon]
+<a href="https://github.com/ruby-openid">
+<img alt="Ruby OpenID logo by Aboling0, CC BY-SA 4.0" align="right" width="192" height="192" hspace="30" src="https://logos.galtzo.com/assets/images/ruby-openid/avatar-192px.svg">
+</a>
 
+[![Ruby Users Forum][ruby-forum-img]][ruby-forum]
+[![Live Chat on Discord][discord-img]][discord]
+[![Sponsor Me on Github][sponsor-img]][sponsor]
 
-NOTE: OpenID v2 is *not* OpenID Connect (OIDC).  OpenID v2, finalized in 2007, is the predecessor standard. OIDC, which began formulation in 2011, is the successor standard. OpenID v2 is *not* based on OAuth 2, while OIDC is.  OAuth 2 didn't even exist when OpenID v2 was finalized.  Both OpenID v2 and OIDC  standards are governed by OpenID.net.  And with that out of the way...
+Ruby OpenID maintains Ruby libraries for OpenID v2 and related integrations.
 
-I recently assumed the maintainer role for the [omniauth-openid](https://github.com/ruby-openid/omniauth-openid) gem, and a new patch release is out now, the first in several years. The primary purpose of the release is to prepare users for the next release, which will be a major version bump.
+OpenID v2 is not OpenID Connect. OpenID v2, finalized in 2007, is the predecessor standard. OIDC began formulation in 2011 and is the successor standard. OpenID v2 is not based on OAuth 2, while OIDC is.
 
-Before delving further into the new release though...
+The ruby-openid stack is old-standard infrastructure that still has users. These projects keep that software installable, documented, tested, and easier to migrate or integrate with modern Ruby applications.
 
-# Why?
+For support, migration questions, and release coordination, use [Ruby Users Forum][ruby-forum] or [Discord][discord].
 
-Why maintain gems based on ancient standards? Is anyone using them?
+## Projects
 
-Actually, yes. The ruby-openid stack of gems, despite lack of maintenance, and dependencies that have many issues running on modern Ruby, have _only ever grown in daily downloads_, currently around 10,000 per week, which places them firmly in the top 10,000* gems by daily downloads. Some organizations like old standards because they are stable; they literally will not change. As a result, the software supporting the old standards is fairly stable. Others are maintaining old entrenched software which is expensive to replace.  Occasionally new tools need to integrate with those existing tools, and thus the gem's installed base keeps growing.
+| Gem | Description | Downloads | Current CI |
+| --- | --- | --- | --- |
+| [omniauth-openid](https://github.com/ruby-openid/omniauth-openid) | OpenID strategy for OmniAuth. | [![omniauth-openid][rd-omniauth-openid-img]][rd-omniauth-openid] | [![Current][ci-omniauth-openid-img]][ci-omniauth-openid] |
+| [rack-openid2](https://github.com/ruby-openid/rack-openid2) | HTTP-oriented API around the ruby-openid2 library. | [![rack-openid2][rd-rack-openid2-img]][rd-rack-openid2] | [![Current][ci-rack-openid2-img]][ci-rack-openid2] |
+| [ruby-openid2](https://github.com/ruby-openid/ruby-openid2) | Library for consuming and serving OpenID identities. | [![ruby-openid2][rd-ruby-openid2-img]][rd-ruby-openid2] | [![Current][ci-ruby-openid2-img]][ci-ruby-openid2] |
+| [open_id_authentication](https://github.com/ruby-openid/open_id_authentication) | Rails-facing OpenID authentication wrapper. | [![open_id_authentication][rd-open-id-authentication-img]][rd-open-id-authentication] | [![Current][ci-open-id-authentication-img]][ci-open-id-authentication] |
+| [rots](https://github.com/ruby-openid/rots) | OpenID server for testing OpenID client implementations. | [![rots][rd-rots-img]][rd-rots] | [![Current][ci-rots-img]][ci-rots] |
+| [masq2](https://github.com/ruby-openid/masq2) | Mountable Rails engine for OpenID 2.0 server and identity provider behavior. | [![masq2][rd-masq2-img]][rd-masq2] | [![Current][ci-masq2-img]][ci-masq2] |
 
-[![omniauth-openid Downloads Rank][👽omni-oid-dl-ranki]][👽omni-oid-dl-rank]
-[![rack-openid Downloads Rank][👽rack-oid-dl-ranki]][👽rack-oid-dl-rank]
-[![ruby-openid Downloads Rank][👽ruby-oid-dl-ranki]][👽ruby-oid-dl-rank]
+Use [my gems](https://rubygems.org/profiles/pboling)? Join the forum or Discord and let me know where they help.
 
-[👽omni-oid-dl-rank]: https://rubygems.org/gems/omniauth-openid
-[👽omni-oid-dl-ranki]: https://img.shields.io/gem/rd/omniauth-openid.png
-[👽rack-oid-dl-rank]: https://rubygems.org/gems/rack-openid
-[👽rack-oid-dl-ranki]: https://img.shields.io/gem/rd/rack-openid.png
-[👽ruby-oid-dl-rank]: https://rubygems.org/gems/ruby-openid
-[👽ruby-oid-dl-ranki]: https://img.shields.io/gem/rd/ruby-openid.png
-
-# New in omniauth-openid v2.0.2
-
-As is often the case for gems that started life decades ago, there was no declared minimum ruby version.  However, the ancient Travis CI test suite ran against Ruby 2.4 and greater, so it seems fair to assume ruby 2.4 as the de facto minimum ruby version.
-
-A new basic server / client example is available in the gem's source repo at `/examples`.
-
-GitHub Actions provides continuous integration. A vast test matrix covering all supported Ruby engines, and all supported minor versions of omniauth ensures release quality.
-
-`omniauth-openid` version 2.0.2 supports:
-- MRI v2: 2.4, 2.5, 2.6, 2.7
-- MRI v3: 3.0, 3.1, 3.2, 3.3, 3.4, HEAD
-- JRuby 9k: 9.2, 9.3
-- JRuby 10k: 10.0, HEAD
-- omniauth v1: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9
-- omniauth v2: 2.0, 2.1, HEAD
-
-# Coming in v3.0.0
-
-omniauth-openid version 3.0.0, which I expect to release soon, will:
-- switch from dead tools to living tools
-  - [rack-openid](https://github.com/grosser/rack-openid) (dead for 12 years) &rarr; [rack-openid2](https://github.com/ruby-openid/rack-openid2) (rewritten, modernized, drop-in-replacement)
-  - [ruby-openid](https://github.com/openid/ruby-openid) (archived & dead for 6 years) &rarr; [ruby-openid2](https://github.com/ruby-openid/ruby-openid2) (rewritten, modernized, drop-in-replacement)
-  - NOTE: these `*-openid2` gems were created by me to underpin my refactored and fully modernized [open_id_authentication](https://github.com/ruby-openid/open_id_authentication) gem, the rewritten, modernized [masq2](https://github.com/ruby-openid/masq2) (OpenID Server Rails Engine) gem, and the rewritten, modernized [rots](https://github.com/ruby-openid/rots) (Ruby OpenID Test Server) gem
-- drop support for MRI Ruby 2.4, 2.5. 2.6
-- drop support for JRuby 9.2, 9.3
-
-# Outro
-
-Use [my gems](https://rubygems.org/profiles/pboling)?
-
-I'd love to hear about it, so please join my discord.
-
-[![Live Chat on Discord][✉️discord-invite-img]][✉️discord-invite]
-
-[✉️discord-invite]: https://discord.gg/3qme4XHNKN
-[✉️discord-invite-img]: https://raster.shields.io/discord/1373797679469170758?style=for-the-badge
-
-Remember to star repos you use, and donate to the open source maintainers. I know there are some large companies using these OpenID tools I've put hundreds of hours of work into... Toss a coin to your witcher.  Thank you!
-
-[![Liberapay Goal Progress][⛳liberapay-img]][⛳liberapay] [![Sponsor Me on Github][🖇sponsor-img]][🖇sponsor] [![Buy me a coffee][🖇buyme-small-img]][🖇buyme] [![Donate on Polar][🖇polar-img]][🖇polar] [![Donate to my FLOSS or refugee efforts at ko-fi.com][🖇kofi-img]][🖇kofi] [![Donate to my FLOSS or refugee efforts using Patreon][🖇patreon-img]][🖇patreon]
-
-[⛳liberapay-img]: https://raster.shields.io/liberapay/goal/pboling.png?logo=liberapay
-[⛳liberapay]: https://liberapay.com/pboling/donate
-[🖇sponsor-img]: https://raster.shields.io/badge/Sponsor_Me!-pboling.png?style=social&logo=github
-[🖇sponsor]: https://github.com/sponsors/pboling
-[🖇polar-img]: https://raster.shields.io/badge/polar-donate-yellow.png
-[🖇polar]: https://polar.sh/pboling
-[🖇kofi-img]: https://raster.shields.io/badge/a_more_different_coffee-✓-yellow.png
-[🖇kofi]: https://ko-fi.com/O5O86SNP4
-[🖇patreon-img]: https://raster.shields.io/badge/patreon-donate-yellow.png
-[🖇patreon]: https://patreon.com/galtzo
-[🖇buyme]: https://www.buymeacoffee.com/pboling
-[🖇buyme-small-img]: https://raster.shields.io/badge/buy_me_a_coffee-✓-yellow.png?style=flat
-
-If you're hiring for an expert Rubyist let me know.
+[ruby-forum]: https://www.rubyforum.org/tag/ruby-openid
+[ruby-forum-img]: https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&style=flat&logo=discourse&label=Ruby%20Users%20Forum
+[discord]: https://discord.gg/3qme4XHNKN
+[discord-img]: https://raster.shields.io/discord/1373797679469170758?style=flat&logo=discord&label=Discord
+[sponsor-img]: https://raster.shields.io/badge/Sponsor_Me!-pboling.png?style=social&logo=github
+[sponsor]: https://github.com/sponsors/pboling
+[rd-omniauth-openid]: https://bestgems.org/gems/omniauth-openid
+[rd-omniauth-openid-img]: https://img.shields.io/gem/rd/omniauth-openid.svg
+[ci-omniauth-openid]: https://github.com/ruby-openid/omniauth-openid/actions/workflows/current.yml
+[ci-omniauth-openid-img]: https://github.com/ruby-openid/omniauth-openid/actions/workflows/current.yml/badge.svg
+[rd-rack-openid2]: https://bestgems.org/gems/rack-openid2
+[rd-rack-openid2-img]: https://img.shields.io/gem/rd/rack-openid2.svg
+[ci-rack-openid2]: https://github.com/ruby-openid/rack-openid2/actions/workflows/current.yml
+[ci-rack-openid2-img]: https://github.com/ruby-openid/rack-openid2/actions/workflows/current.yml/badge.svg
+[rd-ruby-openid2]: https://bestgems.org/gems/ruby-openid2
+[rd-ruby-openid2-img]: https://img.shields.io/gem/rd/ruby-openid2.svg
+[ci-ruby-openid2]: https://github.com/ruby-openid/ruby-openid2/actions/workflows/current.yml
+[ci-ruby-openid2-img]: https://github.com/ruby-openid/ruby-openid2/actions/workflows/current.yml/badge.svg
+[rd-open-id-authentication]: https://bestgems.org/gems/open_id_authentication
+[rd-open-id-authentication-img]: https://img.shields.io/gem/rd/open_id_authentication.svg
+[ci-open-id-authentication]: https://github.com/ruby-openid/open_id_authentication/actions/workflows/current.yml
+[ci-open-id-authentication-img]: https://github.com/ruby-openid/open_id_authentication/actions/workflows/current.yml/badge.svg
+[rd-rots]: https://bestgems.org/gems/rots
+[rd-rots-img]: https://img.shields.io/gem/rd/rots.svg
+[ci-rots]: https://github.com/ruby-openid/rots/actions/workflows/current.yml
+[ci-rots-img]: https://github.com/ruby-openid/rots/actions/workflows/current.yml/badge.svg
+[rd-masq2]: https://bestgems.org/gems/masq2
+[rd-masq2-img]: https://img.shields.io/gem/rd/masq2.svg
+[ci-masq2]: https://github.com/ruby-openid/masq2/actions/workflows/current.yml
+[ci-masq2-img]: https://github.com/ruby-openid/masq2/actions/workflows/current.yml/badge.svg
