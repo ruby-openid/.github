@@ -65,11 +65,11 @@ Remember to star repos you use, and donate to the open source maintainers. I kno
 [🖇sponsor]: https://github.com/sponsors/pboling
 [🖇polar-img]: https://raster.shields.io/badge/polar-donate-yellow.png
 [🖇polar]: https://polar.sh/pboling
-[🖇kofi-img]: https://raster.shields.io/badge/a_more_different_coffee-✓-yellow.png
+[🖇kofi-img]: https://raster.shields.io/badge/a_more_different_coffee-%E2%9C%93-yellow.png
 [🖇kofi]: https://ko-fi.com/O5O86SNP4
 [🖇patreon-img]: https://raster.shields.io/badge/patreon-donate-yellow.png
 [🖇patreon]: https://patreon.com/galtzo
 [🖇buyme]: https://www.buymeacoffee.com/pboling
-[🖇buyme-small-img]: https://raster.shields.io/badge/buy_me_a_coffee-✓-yellow.png?style=flat
+[🖇buyme-small-img]: https://raster.shields.io/badge/buy_me_a_coffee-%E2%9C%93-yellow.png?style=flat
 
 If you're hiring for an expert Rubyist let me know.
