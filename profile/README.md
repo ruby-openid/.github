@@ -7,6 +7,10 @@
 [![Ruby Users Forum][ruby-forum-img]][ruby-forum]
 [![Live Chat on Discord][discord-img]][discord]
 
+<!-- kettle-sponsors:shields:start -->
+<a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/healthsherpa.svg" alt="sponsor: HealthSherpa"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/microsoft.svg" alt="compute: Microsoft"></a>
+<!-- kettle-sponsors:shields:end -->
+
 Ruby OpenID maintains Ruby libraries for OpenID v2 and related integrations.
 
 OpenID v2 is not OpenID Connect. OpenID v2, finalized in 2007, is the predecessor standard. OIDC began formulation in 2011 and is the successor standard. OpenID v2 is not based on OAuth 2, while OIDC is.
@@ -24,6 +28,12 @@ notes. Discord is available for live coordination.
 
 Support Ruby OpenID through [Open Collective][fund],
 [GitHub Sponsors][sponsor], or [Liberapay][liberapay].
+
+### Corporate Sponsorship
+
+<!-- kettle-sponsors:cards:start -->
+<a href="https://healthsherpa.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/healthsherpa.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/healthsherpa.svg" align="top" alt="Sponsor: HealthSherpa - GitHub Sponsors"></picture></a> <a href="https://opensource.microsoft.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/microsoft.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/microsoft.svg" align="top" alt="Sponsor: Microsoft - Azure compute resources &amp; Copilot Max"></picture></a>
+<!-- kettle-sponsors:cards:end -->
 
 ## Projects
 
