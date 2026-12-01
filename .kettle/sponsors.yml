@@ -16,5 +16,10 @@ sponsors:
   - name: Microsoft
     target_href: https://opensource.microsoft.com
     since: "2026-03-01"
-    description: Azure compute resources & Copilot Max
+    description: Azure compute resources
+    kind: compute
+  - name: GitHub
+    target_href: https://github.com
+    since: "2026-12-01"
+    description: Copilot Max
     kind: compute
