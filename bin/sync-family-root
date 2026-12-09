@@ -4,12 +4,18 @@
 # This repository (the org's `.github` repo, checked out at <family-root>/.github)
 # is the CANONICAL, version-controlled home of the family's root tooling:
 #
-#   mise.toml                  family mise env + custom tasks
-#   mise-family.tasks.toml     generated kettle-family task suite (see below)
-#   Gemfile                    family-root bundle (kettle-family orchestration)
-#   .kettle/family.yml         kettle-family configuration
-#   .kettle/sponsors.yml       family-wide sponsor config (when present)
-#   bin/*                      root binstubs/scripts (except this script)
+#   mise.toml                     family mise env + custom tasks
+#   mise-family.tasks.toml        generated kettle-family task suite (see below)
+#   Gemfile                       family-root bundle (kettle-family orchestration)
+#   .kettle/family.yml            kettle-family configuration
+#   .kettle/family-sponsors.yml   family-WIDE sponsor config (when present); synced
+#                                 to <root>/.kettle/sponsors.yml
+#   bin/*                         root binstubs/scripts (except this script)
+#
+# NOT synced: .kettle/sponsors.yml in THIS repo is the kettle-family ORG sponsors
+# path (ORG_SPONSORS_PATH) — kettle-family reads it natively from this checkout,
+# so it needs no root copy and must never overwrite the family's own
+# .kettle/sponsors.yml at the root (a different config with different semantics).
 #
 # Tools that read only the family root (mise, bundler, kettle-family today)
 # need a copy at the root. This script copies the canonical files there.
@@ -26,7 +32,7 @@
 #   git add mise-family.tasks.toml && git commit && git push
 #
 # NOTE: .kettle/family.yml is synced only until kettle-family supports reading
-# .github/.kettle/family.yml natively (see kettle-dev/kettle-family issue).
+# .github/.kettle/family.yml natively (tracked in kettle-dev/kettle-family).
 # Once that ships, drop family.yml from SYNC_FILES and delete the root copy.
 
 set -euo pipefail
@@ -35,36 +41,45 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 MODE="${1:-}"
 
+# Files stored under the same relative path in this repo and at the family root.
 SYNC_FILES=(
   "mise.toml"
   "mise-family.tasks.toml"
   "Gemfile"
   ".kettle/family.yml"
-  ".kettle/sponsors.yml"
+)
+
+# Renamed mappings: "<path in this repo>:<path at family root>".
+SYNC_RENAMES=(
+  ".kettle/family-sponsors.yml:.kettle/sponsors.yml"
 )
 
 rc=0
 
 sync_one() {
-  local rel="$1"
-  local src="$HERE/$rel" dst="$ROOT/$rel"
+  local rel="$1" dstrel="${2:-$1}"
+  local src="$HERE/$rel" dst="$ROOT/$dstrel"
   [[ -e "$src" ]] || return 0
   if [[ "$MODE" == "--check" ]]; then
     if cmp -s "$src" "$dst"; then
       echo "ok:    $rel"
     else
-      echo "DRIFT: $rel"
+      echo "DRIFT: $rel (-> $dstrel)"
       return 1
     fi
   else
     mkdir -p "$(dirname "$dst")"
     cp -a "$src" "$dst"
-    echo "synced: $rel"
+    echo "synced: $rel -> $dstrel"
   fi
 }
 
 for rel in "${SYNC_FILES[@]}"; do
   sync_one "$rel" || rc=1
+done
+
+for mapping in "${SYNC_RENAMES[@]}"; do
+  sync_one "${mapping%%:*}" "${mapping##*:}" || rc=1
 done
 
 if [[ -d "$HERE/bin" ]]; then
