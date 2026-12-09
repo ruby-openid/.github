@@ -1,0 +1,32 @@
+family:
+  name: ruby-openid
+  mode: sibling_repos
+  local_path_env: RUBY_OPENID_DEV
+
+release:
+  graph_contract: registry_only
+
+members:
+  roots:
+    - masq2
+    - omniauth-openid
+    - open_id_authentication
+    - rack-openid2
+    - rots
+    - ruby-openid2
+  exclude:
+    - "rack-openid/**"
+    - "rots_consumer/**"
+  order:
+    mode: dependency
+    hints:
+      - rots
+      - ruby-openid2
+      - rack-openid2
+      - open_id_authentication
+      - omniauth-openid
+      - masq2
+
+pre_release:
+  image_url_skip_patterns:
+    - https://img.shields.io/*

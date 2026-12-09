@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# sync-family-root — materialize family-root tooling from this .github repository.
+#
+# This repository (the org's `.github` repo, checked out at <family-root>/.github)
+# is the CANONICAL, version-controlled home of the family's root tooling:
+#
+#   mise.toml                  family mise env + custom tasks
+#   mise-family.tasks.toml     generated kettle-family task suite (see below)
+#   Gemfile                    family-root bundle (kettle-family orchestration)
+#   .kettle/family.yml         kettle-family configuration
+#   .kettle/sponsors.yml       family-wide sponsor config (when present)
+#   bin/*                      root binstubs/scripts (except this script)
+#
+# Tools that read only the family root (mise, bundler, kettle-family today)
+# need a copy at the root. This script copies the canonical files there.
+# Edit files HERE, run this script, then commit and push.
+#
+# Usage:
+#   bin/sync-family-root           copy .github/ -> family root
+#   bin/sync-family-root --check   report drift, write nothing, exit 1 on drift
+#
+# Regenerating mise-family.tasks.toml (generated; do not hand-edit):
+#   mise exec -C <family-root> -- bundle exec kettle-family mise-tasks --root <family-root>
+# writes the ROOT copy; then refresh the canonical one and commit:
+#   cp ../mise-family.tasks.toml mise-family.tasks.toml
+#   git add mise-family.tasks.toml && git commit && git push
+#
+# NOTE: .kettle/family.yml is synced only until kettle-family supports reading
+# .github/.kettle/family.yml natively (see kettle-dev/kettle-family issue).
+# Once that ships, drop family.yml from SYNC_FILES and delete the root copy.
+
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+MODE="${1:-}"
+
+SYNC_FILES=(
+  "mise.toml"
+  "mise-family.tasks.toml"
+  "Gemfile"
+  ".kettle/family.yml"
+  ".kettle/sponsors.yml"
+)
+
+rc=0
+
+sync_one() {
+  local rel="$1"
+  local src="$HERE/$rel" dst="$ROOT/$rel"
+  [[ -e "$src" ]] || return 0
+  if [[ "$MODE" == "--check" ]]; then
+    if cmp -s "$src" "$dst"; then
+      echo "ok:    $rel"
+    else
+      echo "DRIFT: $rel"
+      return 1
+    fi
+  else
+    mkdir -p "$(dirname "$dst")"
+    cp -a "$src" "$dst"
+    echo "synced: $rel"
+  fi
+}
+
+for rel in "${SYNC_FILES[@]}"; do
+  sync_one "$rel" || rc=1
+done
+
+if [[ -d "$HERE/bin" ]]; then
+  for f in "$HERE/bin"/*; do
+    [[ -f "$f" ]] || continue
+    base="$(basename "$f")"
+    [[ "$base" == "sync-family-root" ]] && continue
+    sync_one "bin/$base" || rc=1
+  done
+fi
+
+if [[ "$MODE" != "--check" ]] && command -v mise >/dev/null 2>&1; then
+  mise trust -C "$ROOT" >/dev/null 2>&1 || true
+fi
+
+exit "$rc"
