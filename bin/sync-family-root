@@ -4,22 +4,24 @@
 # This repository (the org's `.github` repo, checked out at <family-root>/.github)
 # is the CANONICAL, version-controlled home of the family's root tooling:
 #
-#   mise.toml                     family mise env + custom tasks
-#   mise-family.tasks.toml        generated kettle-family task suite (see below)
-#   Gemfile                       family-root bundle (kettle-family orchestration)
-#   .kettle/family.yml            kettle-family configuration
-#   .kettle/family-sponsors.yml   family-WIDE sponsor config (when present); synced
-#                                 to <root>/.kettle/sponsors.yml
-#   bin/*                         root binstubs/scripts (except this script)
+#   mise.toml                  family mise env + custom tasks
+#   mise-family.tasks.toml     generated kettle-family task suite (see below)
+#   Gemfile                    family-root bundle (kettle-family orchestration)
+#   .kettle/family.yml         kettle-family configuration
+#   bin/*                      root binstubs/scripts (except this script)
 #
-# NOT synced: .kettle/sponsors.yml in THIS repo is the kettle-family ORG sponsors
-# path (ORG_SPONSORS_PATH) — kettle-family reads it natively from this checkout,
-# so it needs no root copy and must never overwrite the family's own
-# .kettle/sponsors.yml at the root (a different config with different semantics).
+# The sync is ONE-WAY (this repo -> family root) for files whose tools can only
+# read the family root. Nothing writes them back; there is no loop.
 #
-# Tools that read only the family root (mise, bundler, kettle-family today)
-# need a copy at the root. This script copies the canonical files there.
-# Edit files HERE, run this script, then commit and push.
+# NOT synced (read natively from this checkout — nested reference, root copy
+# would only drift, so it must not exist):
+#   .kettle/sponsors.yml       kettle-family ORG sponsors path (ORG_SPONSORS_PATH);
+#                              also the family-wide fallback when the root has no
+#                              .kettle/sponsors.yml of its own.
+#   .kettle/family.yml         ONLY once kettle-family >= the release containing
+#                              PR #122 is installed everywhere; until then it is
+#                              synced because released kettle-family reads only
+#                              the root path.
 #
 # Usage:
 #   bin/sync-family-root           copy .github/ -> family root
@@ -30,10 +32,6 @@
 # writes the ROOT copy; then refresh the canonical one and commit:
 #   cp ../mise-family.tasks.toml mise-family.tasks.toml
 #   git add mise-family.tasks.toml && git commit && git push
-#
-# NOTE: .kettle/family.yml is synced only until kettle-family supports reading
-# .github/.kettle/family.yml natively (tracked in kettle-dev/kettle-family).
-# Once that ships, drop family.yml from SYNC_FILES and delete the root copy.
 
 set -euo pipefail
 
@@ -49,37 +47,28 @@ SYNC_FILES=(
   ".kettle/family.yml"
 )
 
-# Renamed mappings: "<path in this repo>:<path at family root>".
-SYNC_RENAMES=(
-  ".kettle/family-sponsors.yml:.kettle/sponsors.yml"
-)
-
 rc=0
 
 sync_one() {
-  local rel="$1" dstrel="${2:-$1}"
-  local src="$HERE/$rel" dst="$ROOT/$dstrel"
+  local rel="$1"
+  local src="$HERE/$rel" dst="$ROOT/$rel"
   [[ -e "$src" ]] || return 0
   if [[ "$MODE" == "--check" ]]; then
     if cmp -s "$src" "$dst"; then
       echo "ok:    $rel"
     else
-      echo "DRIFT: $rel (-> $dstrel)"
+      echo "DRIFT: $rel"
       return 1
     fi
   else
     mkdir -p "$(dirname "$dst")"
     cp -a "$src" "$dst"
-    echo "synced: $rel -> $dstrel"
+    echo "synced: $rel"
   fi
 }
 
 for rel in "${SYNC_FILES[@]}"; do
   sync_one "$rel" || rc=1
-done
-
-for mapping in "${SYNC_RENAMES[@]}"; do
-  sync_one "${mapping%%:*}" "${mapping##*:}" || rc=1
 done
 
 if [[ -d "$HERE/bin" ]]; then
