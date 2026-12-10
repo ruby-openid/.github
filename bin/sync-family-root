@@ -7,21 +7,19 @@
 #   mise.toml                  family mise env + custom tasks
 #   mise-family.tasks.toml     generated kettle-family task suite (see below)
 #   Gemfile                    family-root bundle (kettle-family orchestration)
-#   .kettle/family.yml         kettle-family configuration
 #   bin/*                      root binstubs/scripts (except this script)
 #
 # The sync is ONE-WAY (this repo -> family root) for files whose tools can only
-# read the family root. Nothing writes them back; there is no loop.
+# read the family root. kettle-family >= 1.3.75 also runs this same sync as a
+# pre-flight of every command (RootSync), so drift cannot accumulate; this
+# script remains as the zero-dependency bootstrap for fresh machines (no gems
+# installed yet) and as `bin/sync-family-root [--check]`.
 #
-# NOT synced (read natively from this checkout — nested reference, root copy
-# would only drift, so it must not exist):
-#   .kettle/sponsors.yml       kettle-family ORG sponsors path (ORG_SPONSORS_PATH);
-#                              also the family-wide fallback when the root has no
-#                              .kettle/sponsors.yml of its own.
-#   .kettle/family.yml         ONLY once kettle-family >= the release containing
-#                              PR #122 is installed everywhere; until then it is
-#                              synced because released kettle-family reads only
-#                              the root path.
+# NOT synced (read natively from this checkout by kettle-family >= 1.3.74 —
+# a root copy can only drift, so it must not exist):
+#   .kettle/family.yml         canonical family config (Config::GITHUB_CONFIG_PATH)
+#   .kettle/sponsors.yml       org sponsors path (ORG_SPONSORS_PATH), also the
+#                              family-wide fallback
 #
 # Usage:
 #   bin/sync-family-root           copy .github/ -> family root
@@ -29,7 +27,9 @@
 #
 # Regenerating mise-family.tasks.toml (generated; do not hand-edit):
 #   mise exec -C <family-root> -- bundle exec kettle-family mise-tasks --root <family-root>
-# writes the ROOT copy; then refresh the canonical one and commit:
+# writes the ROOT copy; then IMMEDIATELY refresh the canonical one (the next
+# kettle-family command's pre-flight would otherwise heal the root copy back
+# to this repo's stale version) and commit:
 #   cp ../mise-family.tasks.toml mise-family.tasks.toml
 #   git add mise-family.tasks.toml && git commit && git push
 
@@ -44,7 +44,6 @@ SYNC_FILES=(
   "mise.toml"
   "mise-family.tasks.toml"
   "Gemfile"
-  ".kettle/family.yml"
 )
 
 rc=0
