@@ -22,7 +22,7 @@
 #                              family-wide fallback
 #
 # Usage:
-#   bin/sync-family-root           copy .github/ -> family root
+#   bin/sync-family-root           copy .github/ -> family root, then `bundle update`
 #   bin/sync-family-root --check   report drift, write nothing, exit 1 on drift
 #
 # Regenerating mise-family.tasks.toml (generated; do not hand-edit):
@@ -81,6 +81,12 @@ fi
 
 if [[ "$MODE" != "--check" ]] && command -v mise >/dev/null 2>&1; then
   mise trust -C "$ROOT" >/dev/null 2>&1 || true
+fi
+
+# The family root is a bundle (kettle-family orchestration); refresh it.
+if [[ "$MODE" != "--check" && "$rc" -eq 0 && -f "$ROOT/Gemfile" ]]; then
+  echo "bundle update: $ROOT"
+  (cd "$ROOT" && bundle update) || rc=1
 fi
 
 exit "$rc"
