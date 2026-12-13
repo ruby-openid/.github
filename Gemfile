@@ -5,6 +5,10 @@ source "https://gem.coop"
 kettle_dev_dev = ENV.fetch("KETTLE_DEV_DEV", "false")
 kettle_dev_local = kettle_dev_dev.match?(/\A(?:true|1|yes|on|enabled)\z/i) || !kettle_dev_dev.match?(/\A(?:false|0|no|off|disabled)?\z/i)
 
+# Local-path runs resolve sibling sources; keep them in their own lockfile so the
+# release Gemfile.lock never flips between modes (kettle-dev/kettle-family#145).
+lockfile "Gemfile.local.lock" if kettle_dev_local
+
 if kettle_dev_local
   kettle_dev_root = if kettle_dev_dev.match?(/\A(?:true|1|yes|on|enabled)\z/i)
     File.expand_path("../kettle-dev", __dir__)
