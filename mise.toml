@@ -9,6 +9,7 @@ FORGE_ORG = "ruby-openid"
 KETTLE_DEV_DEV = "false"
 FUNDING_ORG = "ruby-openid"
 OPENCOLLECTIVE_HANDLE = "ruby-openid"
+KJ_FUNDING_CLOUDROOM_REFERRAL = "https://go.cloudroom.dev/u9f53f181a"
 VENDOR_GEM_DIR = "{{config_root}}/vendor"
 VENDORED_GEMS = ""
 
