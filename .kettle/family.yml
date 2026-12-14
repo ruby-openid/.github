@@ -13,15 +13,18 @@ members:
     - open_id_authentication
     - rack-openid2
     - rots
-    - ruby-openid2
+    - ruby-openid
   exclude:
     - "rack-openid/**"
     - "rots_consumer/**"
+    # kettle-fwd owns forwarding wrappers (fwd/<gem>/). Drop once kettle-family
+    # ships member-root discovery (kettle-family#162).
+    - "**/fwd/**"
   order:
     mode: dependency
     hints:
       - rots
-      - ruby-openid2
+      - ruby-openid
       - rack-openid2
       - open_id_authentication
       - omniauth-openid
