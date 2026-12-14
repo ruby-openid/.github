@@ -3,6 +3,12 @@ family:
   mode: sibling_repos
   local_path_env: RUBY_OPENID_DEV
 
+template:
+  local_env:
+    STRUCTUREDMERGE_DEV: "{{config_root}}/../structuredmerge/ruby/gems"
+    STRUCTUREDMERGE_CORE_DEV: "{{config_root}}/../structuredmerge/structuredmerge"
+    KETTLE_DEV_DEV: "{{config_root}}/../kettle-dev"
+
 release:
   graph_contract: registry_only
 
