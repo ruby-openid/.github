@@ -42,8 +42,8 @@ Support Ruby OpenID through [Open Collective][fund],
 | Gem | Description | Downloads | Current CI | Funding |
 | --- | --- | --- | --- | --- |
 | [omniauth-openid](https://github.com/ruby-openid/omniauth-openid) | OpenID strategy for OmniAuth. | [![omniauth-openid][rd-omniauth-openid-img]][rd-omniauth-openid] | [![Current][ci-omniauth-openid-img]][ci-omniauth-openid] | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
-| [rack-openid2](https://github.com/ruby-openid/rack-openid2) | HTTP-oriented API around the ruby-openid library. | [![rack-openid2][rd-rack-openid2-img]][rd-rack-openid2] | - | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
-| [ruby-openid](https://github.com/ruby-openid/ruby-openid) | Library for consuming and serving OpenID identities. | [![ruby-openid][rd-ruby-openid2-img]][rd-ruby-openid] | [![Current][ci-ruby-openid2-img]][ci-ruby-openid] | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
+| [rack-openid](https://github.com/ruby-openid/rack-openid) | HTTP-oriented API around the ruby-openid library. | [![rack-openid][rd-rack-openid-img]][rd-rack-openid] | [![Current][ci-rack-openid-img]][ci-rack-openid] | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
+| [ruby-openid](https://github.com/ruby-openid/ruby-openid) | Library for consuming and serving OpenID identities. | [![ruby-openid][rd-ruby-openid-img]][rd-ruby-openid] | [![Current][ci-ruby-openid-img]][ci-ruby-openid] | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
 | [open_id_authentication](https://github.com/ruby-openid/open_id_authentication) | Rails-facing OpenID authentication wrapper. | [![open_id_authentication][rd-open-id-authentication-img]][rd-open-id-authentication] | - | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
 | [rots](https://github.com/ruby-openid/rots) | OpenID server for testing OpenID client implementations. | [![rots][rd-rots-img]][rd-rots] | - | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
 | [masq2](https://github.com/ruby-openid/masq2) | Mountable Rails engine for OpenID 2.0 server and identity provider behavior. | [![masq2][rd-masq2-img]][rd-masq2] | [![Current][ci-masq2-img]][ci-masq2] | [Open Collective][fund] / [GitHub Sponsors][sponsor] / [Liberapay][liberapay] |
@@ -61,12 +61,14 @@ Use [my gems](https://rubygems.org/profiles/pboling)? Join the forum or Discord 
 [rd-omniauth-openid-img]: https://img.shields.io/gem/rd/omniauth-openid.svg
 [ci-omniauth-openid]: https://github.com/ruby-openid/omniauth-openid/actions/workflows/current.yml
 [ci-omniauth-openid-img]: https://github.com/ruby-openid/omniauth-openid/actions/workflows/current.yml/badge.svg
-[rd-rack-openid2]: https://bestgems.org/gems/rack-openid2
-[rd-rack-openid2-img]: https://img.shields.io/gem/rd/rack-openid2.svg
+[rd-rack-openid]: https://bestgems.org/gems/rack-openid
+[rd-rack-openid-img]: https://img.shields.io/gem/rd/rack-openid.svg
+[ci-rack-openid]: https://github.com/ruby-openid/rack-openid/actions/workflows/current.yml
+[ci-rack-openid-img]: https://github.com/ruby-openid/rack-openid/actions/workflows/current.yml/badge.svg
 [rd-ruby-openid]: https://bestgems.org/gems/ruby-openid
-[rd-ruby-openid2-img]: https://img.shields.io/gem/rd/ruby-openid.svg
+[rd-ruby-openid-img]: https://img.shields.io/gem/rd/ruby-openid.svg
 [ci-ruby-openid]: https://github.com/ruby-openid/ruby-openid/actions/workflows/current.yml
-[ci-ruby-openid2-img]: https://github.com/ruby-openid/ruby-openid/actions/workflows/current.yml/badge.svg
+[ci-ruby-openid-img]: https://github.com/ruby-openid/ruby-openid/actions/workflows/current.yml/badge.svg
 [rd-open-id-authentication]: https://bestgems.org/gems/open_id_authentication
 [rd-open-id-authentication-img]: https://img.shields.io/gem/rd/open_id_authentication.svg
 [rd-rots]: https://bestgems.org/gems/rots

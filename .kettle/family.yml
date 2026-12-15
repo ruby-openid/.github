@@ -17,11 +17,12 @@ members:
     - masq2
     - omniauth-openid
     - open_id_authentication
-    - rack-openid2
+    - rack-openid
     - rots
     - ruby-openid
   exclude:
-    - "rack-openid/**"
+    # Obsolete: rack-openid2 code moved into rack-openid (canonical again).
+    - "rack-openid2/**"
     - "rots_consumer/**"
     # kettle-fwd owns forwarding wrappers (fwd/<gem>/). Drop once kettle-family
     # ships member-root discovery (kettle-family#162).
@@ -29,9 +30,9 @@ members:
   order:
     mode: dependency
     hints:
-      - rots
       - ruby-openid
-      - rack-openid2
+      - rots
+      - rack-openid
       - open_id_authentication
       - omniauth-openid
       - masq2

@@ -38,9 +38,9 @@ GitHub Actions provides continuous integration. A vast test matrix covering all 
 
 omniauth-openid version 3.0.0, which I expect to release soon, will:
 - switch from dead tools to living tools
-  - [rack-openid](https://github.com/grosser/rack-openid) (dead for 12 years) &rarr; [rack-openid2](https://github.com/ruby-openid/rack-openid2) (rewritten, modernized, drop-in-replacement)
+  - [grosser/rack-openid](https://github.com/grosser/rack-openid) (dead for 12 years) &rarr; [ruby-openid/rack-openid](https://github.com/ruby-openid/rack-openid) (rewritten, modernized, drop-in-replacement; the `rack-openid2` gem now forwards to it)
   - [openid/ruby-openid](https://github.com/openid/ruby-openid) (archived & dead for 6 years) &rarr; [ruby-openid/ruby-openid](https://github.com/ruby-openid/ruby-openid) (rewritten, modernized, drop-in-replacement; the `ruby-openid2` gem now forwards to it)
-  - NOTE: these `*-openid2` gems were created by me to underpin my refactored and fully modernized [open_id_authentication](https://github.com/ruby-openid/open_id_authentication) gem, the rewritten, modernized [masq2](https://github.com/ruby-openid/masq2) (OpenID Server Rails Engine) gem, and the rewritten, modernized [rots](https://github.com/ruby-openid/rots) (Ruby OpenID Test Server) gem
+  - NOTE: the `*-openid2` forks were created by me (and have since been merged back into the canonical `ruby-openid` and `rack-openid` gems) to underpin my refactored and fully modernized [open_id_authentication](https://github.com/ruby-openid/open_id_authentication) gem, the rewritten, modernized [masq2](https://github.com/ruby-openid/masq2) (OpenID Server Rails Engine) gem, and the rewritten, modernized [rots](https://github.com/ruby-openid/rots) (Ruby OpenID Test Server) gem
 - drop support for MRI Ruby 2.4, 2.5. 2.6
 - drop support for JRuby 9.2, 9.3
 
